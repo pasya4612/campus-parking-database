@@ -1,0 +1,38 @@
+Table pengguna {
+ id_pengguna int [pk,increment]
+ nama_pengguna varchar(100) [not null]
+ no_telepon varchar(25)
+}
+Table jenis_kendaraan {
+ id_jenis_kendaraan int [pk,increment]
+ nama_jenis varchar(30) [unique,not null]
+ tarif_per_jam decimal(12,2) [not null]
+}
+Table petugas {
+ id_petugas int [pk,increment]
+ nama_petugas varchar(100) [not null]
+}
+Table kendaraan {
+ no_plat varchar(20) [pk]
+ no_rangka varchar(40) [unique,not null]
+ jenis_kendaraan_id_jenis int [ref: > jenis_kendaraan.id_jenis_kendaraan,not null]
+ pengguna_id_pengguna int [ref: > pengguna.id_pengguna,not null]
+}
+Table zona_parkir {
+ id_zona int [pk,increment]
+ nama_zona varchar(60) [unique,not null]
+ kapasitas_total int [not null]
+ kapasitas int [not null]
+ jenis_kendaraan_id_jenis int [ref: > jenis_kendaraan.id_jenis_kendaraan,not null]
+}
+Table transaksi_parkir {
+ id_transaksi int [pk,increment]
+ waktu_masuk datetime [not null]
+ waktu_keluar datetime
+ durasi int [not null]
+ tarif decimal(12,2) [not null]
+ kendaraan_no_plat varchar(20) [ref: > kendaraan.no_plat,not null]
+ zona_parkir_id_zona int [ref: > zona_parkir.id_zona,not null]
+ petugas_id_petugas int [ref: > petugas.id_petugas,not null]
+ active_vehicle varchar(20) [unique,note: 'Generated: active vehicles only']
+}
