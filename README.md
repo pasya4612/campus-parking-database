@@ -1,6 +1,6 @@
 # Campus Parking Database
 
-Reconstruction of Ary Pasya Fernanda's Database Management coursework, ITS (2026), based on the original parking design, normalization, relational algebra and trigger reports.
+A relational database for campus parking transactions, designed from the Database Management coursework reports on data modeling, normalization, relational algebra and triggers (ITS, 2026).
 
 ## Project
 
@@ -8,7 +8,11 @@ A six-entity relational model supports parking registrants, vehicles, vehicle ty
 
 The MySQL/MariaDB implementation preserves the report's five trigger objectives: initialize rate, validate zone capacity, calculate rounded duration/fee, reserve a slot on entry and restore it on exit. It also enforces vehicle-zone type compatibility and one active transaction per vehicle.
 
-All data are synthetic. This is a **reconstructed implementation** based on reports, not the original SQL export.
+The SQL and editable models follow the coursework reports; demonstration records are synthetic.
+
+## Results
+
+The implementation was verified using MariaDB 10.4.32. All ten regression checks passed, including capacity reservation and restoration, duration rounding, duplicate active sessions and historical tariff handling. A sample 9-hour 15-minute motorcycle session was billed as 10 hours at Rp2,000 per hour, totaling Rp20,000. See [`docs/verification.md`](docs/verification.md) for the occupancy analysis and test results.
 
 ## Files
 
